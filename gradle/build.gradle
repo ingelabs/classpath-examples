@@ -1,0 +1,35 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'centralPortalSnapshots'
+        url = 'https://central.sonatype.com/repository/maven-snapshots/'
+    }
+}
+
+configurations {
+    bootclasspath
+}
+
+dependencies {
+    bootclasspath 'com.ingelabs.classpath:classpath:0.99.1-SNAPSHOT'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = JavaVersion.VERSION_1_6
+    targetCompatibility = JavaVersion.VERSION_1_6
+    options.bootstrapClasspath = files(configurations.bootclasspath)
+}
+
+application {
+    mainClass = 'HelloWorld'
+}
